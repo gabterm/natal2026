@@ -1,0 +1,27 @@
+name: Baixar fotos oficiais
+on:
+  push:
+    paths: ['.github/workflows/fotos.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fotos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Baixar fotos da Prefeitura de Curitiba
+        run: |
+          mkdir -p fotos
+          for i in 00588456 00588457 00588458 00588459 00588460 00588461 00588463 00588464 00588465 00588466 00588467 00588468 00588469 00588470 00588471 00588472 00588473 00588474 00588475 00588476 00588477 00588478 00588479 00588486 00588487 00588488 00588489; do
+            u="mid-noticias.curitiba.pr.gov.br/2026/capa/$i.jpg"
+            curl -fsSL --retry 2 -A "Mozilla/5.0" -o "fotos/$i.jpg" "https://$u" || curl -fsSL --retry 2 -o "fotos/$i.jpg" "https://wsrv.nl/?url=$u" || echo "falhou $i"
+          done
+          ls -la fotos
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add fotos
+          git commit -m "Fotos oficiais do Natal de Curitiba 2026 (Prefeitura de Curitiba/SECOM)" || exit 0
+          git push
