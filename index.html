@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Natal de Curitiba 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a festive city programme — warm, generous, but every time and place exact
+   IDEA: Curitiba's own Christmas: lit araucárias (the "Luz dos Pinhais") and the Rua XV ferris wheel under a summer night sky
+   PICTURE: full-bleed illustrated night scene with glowing pines and a turning wheel; then real photos everywhere
+   COLOUR and TYPE: deep pine night, warm bulb gold, Christmas red, white paper below; Fraunces display + Figtree
+   LAYOUT: hero scene, photo carousel of highlights, advent-door day picker, agenda of photo cards */
+:root{color-scheme:light dark;
+ --bg:light-dark(#fbfaf7,#08130f);--paper:light-dark(#ffffff,#0f1f19);--ink:light-dark(#13201a,#f1f5f2);--mute:light-dark(#5d6b65,#a3b6ad);
+ --line:light-dark(#e6e3dc,#1f332a);--night:#06140f;--pine:#0d3527;--red:light-dark(#c8102e,#ff5b6f);--gold:#ffc65a;--bulb:#ffe2a3}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+/* hero */
+.hero{position:relative;background:radial-gradient(120% 90% at 70% 10%,#174a37 0%,var(--pine) 38%,var(--night) 100%);color:#fff;overflow:hidden}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;min-height:clamp(440px,62vh,620px);display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(28px,5vw,56px)}
+.kicker{font-weight:700;color:var(--gold);margin:0 0 10px;font-size:15px}
+h1{font:800 clamp(40px,7vw,84px)/.98 Fraunces,Georgia,serif;margin:0;letter-spacing:-.02em;text-wrap:balance;text-shadow:0 2px 30px #0008}
+.hero p.lede{max-width:52ch;margin:16px 0 0;font-size:18px;color:#e4efe9;text-shadow:0 1px 12px #000a}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.facts span{background:#ffffff14;border:1px solid #ffffff30;backdrop-filter:blur(6px);padding:8px 14px;border-radius:999px;font-weight:600;font-size:15px}
+.facts b{color:var(--gold)}
+/* garland */
+.garland{height:34px;background:var(--night);position:relative}
+.garland svg{width:100%;height:100%;display:block}
+/* sections */
+section,section.wrap{padding-top:clamp(36px,5vw,64px);padding-bottom:clamp(36px,5vw,64px)}
+h2{font:800 clamp(28px,3.6vw,42px)/1.05 Fraunces,Georgia,serif;margin:0 0 6px;letter-spacing:-.01em}
+.secsub{color:var(--mute);margin:0 0 22px}
+/* carousel */
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px;scrollbar-width:thin}
+.feat{flex:0 0 min(420px,84vw);scroll-snap-align:start;border-radius:18px;overflow:hidden;background:var(--paper);border:1px solid var(--line);box-shadow:0 10px 30px -18px #0006}
+.feat .ph{aspect-ratio:16/10}
+.feat .body{padding:16px 18px 20px}
+.feat h3{font:700 22px/1.15 Fraunces,serif;margin:0 0 6px}
+.feat .when{color:var(--red);font-weight:700}
+.railnav{display:flex;gap:8px;justify-content:flex-end;margin-top:-6px}
+.btn{min-height:44px;min-width:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:700 15px Figtree,sans-serif;cursor:pointer}
+.btn:hover{border-color:var(--red)}
+/* photo placeholder */
+.ph{position:relative;background:radial-gradient(circle at 30% 30%,#1d5a43,var(--pine) 60%,var(--night));overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph .cr{position:absolute;right:8px;bottom:6px;font-size:11px;color:#fff;background:#0008;padding:1px 7px;border-radius:6px}
+.ph.noimg.empty-art::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cpath d='M30 12l3 9 9 0-7 6 3 9-8-6-8 6 3-9-7-6 9 0z' fill='%23ffc65a' opacity='.55'/%3E%3C/svg%3E") center/64px no-repeat}
+/* agenda */
+.agenda{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.doors{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;scrollbar-width:thin}
+.door{flex:none;scroll-snap-align:start;width:66px;padding:10px 0 8px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;display:grid;justify-items:center;gap:1px;cursor:pointer;position:relative}
+.door small{font-size:12px;color:var(--mute)}
+.door b{font:800 26px/1 Fraunces,serif}
+.door i{font-style:normal;font-size:11px;font-weight:700;color:var(--mute)}
+.door.today{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.door[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.door[aria-pressed=true] small,.door[aria-pressed=true] i{color:#ffe1e5}
+.door.month{background:none;border:0;cursor:default;width:auto;padding:0 6px;align-content:center;font:700 13px Figtree;color:var(--mute);writing-mode:vertical-rl;transform:rotate(180deg)}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 6px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px Figtree,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.search{flex:1 1 220px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px Figtree,sans-serif;padding:0 18px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.dayhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;margin:22px 0 14px}
+.dayhead h3{font:800 clamp(24px,3vw,32px)/1.1 Fraunces,serif;margin:0}
+.dayhead p{margin:0;color:var(--mute)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:16px}
+.item{display:grid;grid-template-columns:190px minmax(0,1fr);border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg)}
+.item .ph{min-height:100%;aspect-ratio:auto}
+.item .body{padding:14px 16px 16px}
+.time{font:800 20px/1.15 Fraunces,serif;color:var(--red)}
+.item h4{margin:4px 0 4px;font-size:18px;line-height:1.25}
+.meta{margin:0;color:var(--mute);font-size:14.5px}
+.meta strong{color:var(--ink);font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
+.tag{font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:light-dark(#efece5,#1a2c24)}
+.tag.free{background:light-dark(#e2f3e8,#163a29);color:light-dark(#0e5a34,#94e3b7)}
+.tag.paid{background:light-dark(#fde6ea,#3b1820);color:light-dark(#9c1027,#ffb3bd)}
+.tag.res{background:light-dark(#fff1d6,#3a2c10);color:light-dark(#7a4b00,#ffd58a)}
+.map{margin-left:auto;font-size:14px;font-weight:700;color:var(--red);text-decoration:none}
+.empty{padding:28px;border:1px dashed var(--line);border-radius:16px;color:var(--mute)}
+footer{padding:32px 0 48px;color:var(--mute);font-size:14px}
+footer a{color:var(--red)}
+@media(max-width:600px){.item{grid-template-columns:1fr}.item .ph{aspect-ratio:16/9}.door{width:58px}.hero p.lede{font-size:16px}}
+@media(prefers-reduced-motion:no-preference){.wheel{animation:spin 60s linear infinite;transform-box:fill-box;transform-origin:center}@keyframes spin{to{transform:rotate(360deg)}}.tw{animation:tw 3s ease-in-out infinite alternate}@keyframes tw{to{opacity:.25}}}
+</style>
+</head>
+<body>
+<header class="hero">
+ <svg id="scene" viewBox="0 0 1440 620" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+ <div class="wrap">
+  <p class="kicker">Juntos, o inesquecível acontece · 10ª edição</p>
+  <h1>Natal de Curitiba 2026</h1>
+  <p class="lede">Todas as atrações, dia a dia: espetáculos, luzes, concertos e passeios pela cidade, com horário, local e fotos oficiais.</p>
+  <div class="facts"><span><b>24/11</b> a <b>6/1</b></span><span><b>150+</b> atrações</span><span>maioria <b>gratuita</b></span></div>
+ </div>
+</header>
+<div class="garland" aria-hidden="true"><svg id="garland" viewBox="0 0 1440 34" preserveAspectRatio="xMidYMid slice"></svg></div>
+
+<main>
+ <section class="wrap" aria-labelledby="dest">
+  <h2 id="dest">Não perca</h2>
+  <p class="secsub">Os grandes espetáculos da temporada.</p>
+  <div class="rail" id="rail"></div>
+  <div class="railnav"><button class="btn" id="rprev" aria-label="Anterior">←</button><button class="btn" id="rnext" aria-label="Próximo">→</button></div>
+ </section>
+
+ <section class="agenda" aria-labelledby="ag">
+  <div class="wrap">
+   <h2 id="ag">Agenda dia a dia</h2>
+   <p class="secsub">Toque num dia. O número embaixo mostra quantas atrações acontecem nele.</p>
+   <div class="doors" id="doors"></div>
+   <div class="controls" id="controls"></div>
+   <div class="dayhead"><h3 id="status"></h3><p id="sub"></p></div>
+   <div class="list" id="list"></div>
+  </div>
+ </section>
+</main>
+<footer class="wrap">
+ Fonte: programação oficial da Prefeitura de Curitiba (<a href="https://www.curitiba.pr.gov.br/noticias/confira-os-destaques-da-programacao-do-natal-de-curitiba-2026/85628">curitiba.pr.gov.br</a>), consultada em 3/12/2026. Fotos: Prefeitura de Curitiba (SECOM/SMCS) e divulgação, com o crédito de cada fotógrafo na imagem; algumas são de edições anteriores. Itens "a confirmar" podem mudar: confira antes de sair. Reservas gratuitas e ingressos pagos: DiskIngressos (Catedral de Luz, Guaíra, Ópera de Arame, Solar do Rosário) e Ticketmaster (Disney Celebra).
+</footer>
+<script>
+{
+const CR={"00588456":"Levy Ferreira/SECOM","00588457":"José Fernando Ogura/SECOM","00588458":"Hully Paiva/SECOM","00588459":"José Fernando Ogura/SECOM","00588460":"Hully Paiva/SMCS","00588461":"Hully Paiva/SECOM","00588463":"Renato Próspero/SECOM","00588464":"José Fernando Ogura/SECOM","00588465":"Isabella Mayer/SECOM","00588466":"Ricardo Marajó/SECOM","00588467":"Pedro Ribas/SECOM","00588468":"Cesar Brustolin/SMCS","00588469":"Daniel Castellano/SMCS","00588470":"Pedro Ribas/SMCS","00588471":"Valquir Kiu Aureliano","00588472":"Levy Ferreira/SECOM","00588473":"Ricardo Marajó/SECOM","00588474":"Hully Paiva/SECOM","00588475":"Cassiano Rosário/Sesc PR","00588476":"Divulgação","00588477":"Ricardo Marajó/SECOM","00588478":"Pedro Ribas/SECOM","00588479":"José Fernando Ogura/SECOM","00588486":"Cido Marques","00588487":"Cido Marques","00588488":"Cido Marques","00588489":"Daniel Castellano/SMCS"};
+const D=[
+{n:"Catedral de Luz Ademicon",c:"Música",l:"Catedral Basílica, Praça Tiradentes",b:"Centro",s:"11-25",e:"12-04",h:"Noite · 4/12: 19h30, 20h45, 22h e 23h",t:19.5,f:3,p:"00588465",ft:1,x:"Projeções e concerto ao vivo dentro da catedral. Reserva grátis no DiskIngressos."},
+{n:"Show de Águas",c:"Espetáculo",l:"Parque Tingui",b:"São João",s:"12-02",e:"12-30",off:[2],h:"20h",t:20,f:1,ft:1,x:"Estreia em 2026: balé de águas, luzes, música e projeções. Exceto terça."},
+{n:"Parque Mágico Disney Celebra",c:"Decoração",l:"Parque Barigui",b:"Bigorrilho",s:"12-01",e:"12-23",h:"10h às 22h",t:10,f:1,ft:1,x:"Árvore iluminada de 35 m."},
+{n:"Disney Celebra: Um Natal Inesquecível",c:"Espetáculo",l:"Centro de Eventos Positivo, Parque Barigui",b:"Bigorrilho",days:["12-08","12-09","12-12","12-13","12-15","12-16","12-17","12-18","12-19","12-20","12-21"],h:"15h30 e 19h30 (13, 15, 19 e 21 também 9h30)",t:15.5,f:0,x:"Ingressos no site do evento ou na Ticketmaster."},
+{n:"Disney+ Open Air",c:"Espetáculo",l:"Parque Barigui",b:"Bigorrilho",s:"12-02",e:"12-21",h:"9h30, 15h30 e 19h30",t:9.5,f:1},
+{n:"Encantares · Palácio Avenida",c:"Música",l:"Palácio Avenida, Rua XV de Novembro",b:"Centro",s:"12-11",e:"12-20",off:[1,2,3,4],h:"20h15",t:20.25,f:1,p:"00588464",ft:1,x:"36ª edição do coral nas janelas. Sexta a domingo."},
+{n:"Um Sonho de Natal na Ilha das Ilusões",c:"Espetáculo",l:"Passeio Público",b:"Centro",s:"11-28",e:"12-23",off:[1],h:"19h30",t:19.5,f:1,p:"00588461",ft:1,x:"Árvore de luz de 15 m, carrossel veneziano e Casa da Nona. Terça a domingo."},
+{n:"Roda-gigante e Casa do Natal",c:"Decoração",l:"Rua XV de Novembro, perto da Praça Osório",b:"Centro",s:"11-24",e:"12-26",off:[1],h:"16h às 22h",t:16,f:1,p:"00588463",ft:1,x:"Natal O Boticário. Terça a domingo."},
+{n:"Quebra-Nozes",c:"Espetáculo",l:"Ruínas de São Francisco",b:"São Francisco",s:"12-01",e:"12-11",off:[1],h:"20h",t:20,f:1,p:"00588457",ft:1,x:"Balé ao ar livre. Exceto segunda."},
+{n:"Natal Apoteótico",c:"Espetáculo",l:"Parque Tanguá",b:"Taboão",s:"12-17",e:"12-23",h:"19h30",t:19.5,f:1,p:"00588477",ft:1,x:"A superprodução que encerra a temporada."},
+{n:"Rua Iluminada · Família Moletta",c:"Decoração",l:"Rua Nicola Pellanda, 5962",b:"Umbará",s:"11-14",e:"01-03",ex:["12-31"],h:"Dom a qui 19h30–22h30 · sex e sáb até 23h",t:19.5,f:0,p:"00588460",ft:1,x:"Ingressos em ruailuminada.com.br, na bilheteria ou no app Zet. Até 5 anos não paga. 24/12: 19h15–21h."},
+{n:"Lumina · Família Madalosso",c:"Espetáculo",l:"Av. Manoel Ribas, 5.875",b:"Santa Felicidade",days:["11-29","12-01","12-06","12-07","12-08","12-13","12-15","12-20","12-21","12-22","12-23"],h:"19h30",t:19.5,f:1,p:"00588471",ft:1},
+{n:"Vila de Natal Electrolux",c:"Decoração",l:"Praça Santos Andrade",b:"Centro",s:"11-24",e:"01-06",h:"Dia todo",t:0,f:1,p:"00588486"},
+{n:"A Inesquecível Fábrica de Emoções",c:"Espetáculo",l:"Fachada do Teatro Guaíra",b:"Centro",s:"11-24",e:"12-23",off:[2],h:"21h",t:21,f:1,p:"00588478",x:"Exceto terça."},
+{n:"Abrace o Mundo",c:"Espetáculo",l:"Escadarias da UFPR, Praça Santos Andrade",b:"Centro",s:"11-27",e:"12-23",off:[3],h:"20h",t:20,f:1,p:"00588472",x:"Exceto quarta."},
+{n:"Maria Fumaça: Rumo ao Natal",c:"Espetáculo",l:"Praça do Soroptimismo Internacional",b:"Hugo Lange",days:["12-06"],h:"19h",t:19,f:1,p:"00588476",x:"Trem iluminado. Outras datas a definir."},
+{n:"O Espírito do Natal",c:"Espetáculo",l:"Largo da Ordem",b:"São Francisco",s:"12-03",e:"12-10",h:"19h30",t:19.5,f:1,p:"00588459"},
+{n:"Estrelas da Patinação",c:"Espetáculo",l:"Praça Oswaldo Cruz",b:"Centro",s:"12-10",e:"12-13",h:"Qui a sáb 19h · dom 18h",t:18,f:1},
+{n:"Os Guardiões do Acreditar",c:"Espetáculo",l:"Sesc Paço da Liberdade, Praça Generoso Marques",b:"Centro",s:"12-01",e:"12-07",off:[1],h:"20h",t:20,f:1,p:"00588475"},
+{n:"Natal no Sesc da Esquina",c:"Decoração",l:"Sesc da Esquina",b:"Centro",s:"12-10",e:"01-06",h:"Abertura 10/12 às 19h",t:19,f:2},
+{n:"Estações de Luz",c:"Decoração",l:"20 estações-tubo pela cidade",b:"Vários bairros",s:"11-24",e:"01-06",h:"A partir das 19h",t:19,f:1,p:"00588469"},
+{n:"Árvore de Natal do Centro Cívico",c:"Decoração",l:"Rotatória da Av. Cândido de Abreu",b:"Centro Cívico",s:"11-24",e:"01-06",h:"A partir das 19h",t:19,f:1,p:"00588470"},
+{n:"Circuito de Natal do Parque Náutico",c:"Decoração",l:"Av. Mal. Floriano Peixoto, 12.205",b:"Boqueirão",s:"12-05",e:"01-06",h:"A partir das 19h",t:19,f:1,p:"00588456"},
+{n:"Praça do Expedicionário iluminada",c:"Decoração",l:"Rua Comendador Macedo",b:"Alto da XV",s:"11-26",e:"01-06",h:"À noite (a confirmar)",t:19,f:1,p:"00588468"},
+{n:"Lanternefest · Festa das Lanternas",c:"Espetáculo",l:"Bosque Alemão, R. Schubert, 175",b:"Vista Alegre",days:["12-12","12-13"],h:"19h30",t:19.5,f:1,p:"00588473"},
+{n:"Natal no Jardim Botânico",c:"Decoração",l:"R. Eng. Ostoja Roguski, s/nº",b:"Jardim Botânico",s:"11-29",e:"01-06",h:"Horário a confirmar",t:18,f:1,p:"00588466"},
+{n:"Concerto no Memorial Paranista",c:"Música",l:"Parque São Lourenço",b:"São Lourenço",s:"12-15",e:"12-19",h:"19h30",t:19.5,f:1,p:"00588458"},
+{n:"Cantata de Natal do Bairro Novo",c:"Música",l:"R. Tijucas do Sul, 1.700",b:"Sítio Cercado",days:["12-04"],h:"20h",t:20,f:1,p:"00588474"},
+{n:"Cantata de Natal do Cajuru",c:"Música",l:"Rua da Cidadania, Av. Pref. Maurício Fruet, 2.150",b:"Cajuru",days:["12-09"],h:"20h",t:20,f:1},
+{n:"Corrida de Natal",c:"Outros",l:"Praça Afonso Botelho",b:"Água Verde",days:["12-06"],h:"Horário a confirmar",t:7,f:2,x:"Exige inscrição."},
+{n:"Natal Outra Vez",c:"Música",l:"Ópera de Arame",b:"Abranches",days:["12-08","12-09"],h:"20h",t:20,f:0,x:"DiskIngressos."},
+{n:"Camerata Antiqua + Daniel Boaventura",c:"Música",l:"Teatro Guaíra",b:"Centro",days:["12-17"],h:"20h",t:20,f:0,x:"DiskIngressos."},
+{n:"Natal in Concert",c:"Música",l:"Teatro Guaíra",b:"Centro",days:["12-19","12-20"],h:"20h",t:20,f:0,x:"DiskIngressos."},
+{n:"Grande Concerto de Natal",c:"Música",l:"Teatro Guaíra (Guairão)",b:"Centro",days:["12-22"],h:"20h",t:20,f:0,x:"DiskIngressos."},
+{n:"Ópera João e Maria",c:"Música",l:"Solar do Rosário, R. Lourenço Pinto, 500",b:"Centro",days:["12-18","12-19","12-20"],h:"20h",t:20,f:0,x:"DiskIngressos."},
+{n:"Natal de Bonecos",c:"Espetáculo",l:"Memorial de Curitiba",b:"São Francisco",days:["11-29","12-06","12-13","12-20"],h:"11h e 12h30",t:11,f:1,x:"Teatro de bonecos para crianças."},
+{n:"Cortejinho na XV",c:"Espetáculo",l:"Rua XV (saída da R. Presidente Faria)",b:"Centro",days:["12-03","12-04","12-10","12-11","12-17","12-18"],h:"18h30",t:18.5,f:1,p:"00588487"},
+{n:"Natal 60+: Marcas do Tempo",c:"Espetáculo",l:"Teatro José Maria Santos",b:"Centro",s:"12-07",e:"12-13",h:"20h",t:20,f:1},
+{n:"Concerto Cantate Domino",c:"Música",l:"Capela da Glória, Av. João Gualberto, 565",b:"Alto da Glória",days:["12-01"],h:"19h",t:19,f:1},
+{n:"Ave Marias Cantadas",c:"Música",l:"Asilo São Vicente de Paulo, R. São Vicente, 100",b:"Juvevê",days:["12-03","12-04","12-10","12-11","12-17","12-18"],h:"19h",t:19,f:1},
+{n:"Acordes de Luz",c:"Música",l:"Santuário São José, R. Albino Vico, 32",b:"Capão Raso",days:["12-05"],h:"19h",t:19,f:1},
+{n:"Missa das Carmelitas",c:"Missa",l:"Carmelo do Guabirotuba",b:"Guabirotuba",days:["11-24"],h:"17h",t:17,f:1},
+{n:"Missa Natal Solidário",c:"Missa",l:"Rotatória da Av. Cândido de Abreu",b:"Centro Cívico",days:["12-19"],h:"17h",t:17,f:1,x:"Leve alimentos para doação."},
+{n:"Missa do Galo",c:"Missa",l:"Capela da Glória, Av. João Gualberto, 565",b:"Alto da Glória",days:["12-24"],h:"19h",t:19,f:1},
+{n:"Natal do Palácio Garibaldi",c:"Decoração",l:"Palácio Garibaldi, Largo da Ordem",b:"São Francisco",h:"Datas a confirmar",t:24,f:1}
+];
+const $=id=>document.getElementById(id);
+const esc=v=>String(v).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const toDate=k=>{const[m,d]=k.split("-").map(Number);return new Date(m===1?2027:2026,m-1,d)};
+const key=d=>String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const WD=["dom","seg","ter","qua","qui","sex","sáb"],WDL=["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
+const MESL=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+const fmt=k=>{const d=toDate(k);return d.getDate()+"/"+(d.getMonth()+1)};
+const on=(a,k)=>{if(a.days)return a.days.includes(k);if(!a.s)return false;const d=toDate(k);if(d<toDate(a.s)||d>toDate(a.e))return false;if(a.off&&a.off.includes(d.getDay()))return false;return!(a.ex||[]).includes(k)};
+const period=a=>a.days?(a.days.length>4?a.days.length+" datas, de "+fmt(a.days[0])+" a "+fmt(a.days.at(-1)):a.days.map(fmt).join(", ")):a.s?fmt(a.s)+" a "+fmt(a.e):"A confirmar";
+const art=a=>/Águas/.test(a.n)?`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%"><rect width="320" height="200" fill="#06140f"/>${[...Array(9)].map((_,i)=>{const x=40+i*30,h=60+Math.sin(i*1.3)*30+60;return `<path d="M${x} 170 Q${x+8} ${170-h} ${x+16} 170" fill="none" stroke="${i%2?"#7fd6ff":"#ffc65a"}" stroke-width="3" opacity=".8"/>`}).join("")}<ellipse cx="160" cy="175" rx="150" ry="14" fill="#7fd6ff" opacity=".25"/></svg>`:`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%"><rect width="320" height="200" fill="#06140f"/><circle cx="160" cy="95" r="90" fill="url(#pg)"/><defs><radialGradient id="pg"><stop offset="0" stop-color="#ffc65a" stop-opacity=".45"/><stop offset="1" stop-color="#ffc65a" stop-opacity="0"/></radialGradient></defs><path d="M160 30 L210 160 H110Z" fill="#14563d"/>${[...Array(18)].map((_,i)=>`<circle cx="${130+((i*37)%60)}" cy="${60+i*5.5}" r="3" fill="${i%3?"#ffe2a3":"#ff6b7d"}"/>`).join("")}<path d="M160 18 l4 10 10 0 -8 6 3 10 -9 -6 -9 6 3 -10 -8 -6 10 0z" fill="#ffc65a"/><rect x="155" y="160" width="10" height="16" fill="#123a2a"/></svg>`;
+const photo=a=>`<div class="ph${a.p?"":" noimg"}">${a.p?"":art(a)}${a.p?`<img src="fotos/${a.p}.jpg" alt="${esc(a.n)}" loading="lazy"><span class="cr">Foto: ${esc(CR[a.p]||"")}</span>`:""}</div>`;
+const fee=a=>a.f===0?'<span class="tag paid">Pago</span>':a.f===3?'<span class="tag res">Grátis com reserva</span>':a.f===2?'<span class="tag">Ver detalhes</span>':'<span class="tag free">Gratuito</span>';
+const mapUrl=a=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(a.l+", "+a.b+", Curitiba");
+document.addEventListener("error",e=>{const t=e.target;if(t.tagName==="IMG"){const p=t.closest(".ph");if(p){p.classList.add("noimg");p.innerHTML=""}}},true);
+
+/* hero scene */
+const NS="http://www.w3.org/2000/svg";let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+let s='<defs><radialGradient id="glow"><stop offset="0" stop-color="#ffe2a3"/><stop offset=".35" stop-color="#ffc65a" stop-opacity=".55"/><stop offset="1" stop-color="#ffc65a" stop-opacity="0"/></radialGradient><radialGradient id="glowr"><stop offset="0" stop-color="#ffd1d7"/><stop offset=".35" stop-color="#ff4d63" stop-opacity=".55"/><stop offset="1" stop-color="#ff4d63" stop-opacity="0"/></radialGradient><linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a2a1f"/><stop offset="1" stop-color="#04100b"/></linearGradient></defs>';
+for(let i=0;i<120;i++){const x=rnd()*1440,y=rnd()*330,r=rnd()*1.4+.3;s+=`<circle class="${i%5?"":"tw"}" cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r.toFixed(1)}" fill="#fff" opacity="${(.35+rnd()*.6).toFixed(2)}" style="animation-delay:${(rnd()*3).toFixed(1)}s"/>`}
+s+=`<circle cx="1180" cy="110" r="38" fill="#fff6dd" opacity=".9"/><circle cx="1194" cy="100" r="36" fill="#0e3a2b" opacity=".92"/>`;
+/* ferris wheel */
+const wx=1010,wy=300,wr=150;let w=`<g class="wheel"><circle cx="${wx}" cy="${wy}" r="${wr}" fill="none" stroke="#ffffff55" stroke-width="3"/><circle cx="${wx}" cy="${wy}" r="${wr-14}" fill="none" stroke="#ffffff22" stroke-width="2"/>`;
+for(let i=0;i<16;i++){const a=i/16*Math.PI*2,x=wx+Math.cos(a)*wr,y=wy+Math.sin(a)*wr;w+=`<line x1="${wx}" y1="${wy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#ffffff30" stroke-width="1.5"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="16" fill="url(#${i%3?"glow":"glowr"})"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="${i%3?"#ffe2a3":"#ff8a98"}"/>`}
+for(let i=0;i<48;i++){const a=i/48*Math.PI*2;w+=`<circle cx="${(wx+Math.cos(a)*(wr-7)).toFixed(1)}" cy="${(wy+Math.sin(a)*(wr-7)).toFixed(1)}" r="1.6" fill="#ffe2a3"/>`}
+w+=`</g><path d="M${wx-70} 520 L${wx} ${wy} L${wx+70} 520" fill="none" stroke="#0b261c" stroke-width="10"/><circle cx="${wx}" cy="${wy}" r="10" fill="#ffc65a"/>`;
+s+=w;
+s+=`<path d="M0 470 C200 430 380 470 560 450 S900 420 1080 455 1320 430 1440 445 V620 H0Z" fill="url(#hill)"/>`;
+/* araucárias */
+function arauc(x,base,sc,lit){const H=300*sc,top=base-H;let g=`<g><rect x="${x-4*sc}" y="${top+30*sc}" width="${8*sc}" height="${H-30*sc}" fill="#123a2a"/>`;
+ const tiers=[[0,110],[26,96],[50,78],[70,56]];
+ tiers.forEach(([dy,wd],ti)=>{const y=top+dy*sc,ww=wd*sc,cy=y+34*sc;
+  g+=`<path d="M${x-ww} ${y} Q${x-ww*.55} ${cy} ${x} ${cy-6*sc} Q${x+ww*.55} ${cy} ${x+ww} ${y} Q${x+ww*.7} ${y+10*sc} ${x+ww*.5} ${y+8*sc} Q${x} ${y+24*sc} ${x-ww*.5} ${y+8*sc} Q${x-ww*.7} ${y+10*sc} ${x-ww} ${y}Z" fill="#0f3324" stroke="#1f5a43" stroke-width="1"/>`;
+  for(let k=-1;k<=1;k+=2){g+=`<ellipse cx="${x+k*ww}" cy="${y-3*sc}" rx="${10*sc}" ry="${6*sc}" fill="#0f3324"/>`}
+  if(lit){const n=Math.round(9*sc+ti);for(let j=0;j<=n;j++){const t=j/n,px=(1-t)*(1-t)*(x-ww)+2*(1-t)*t*x+t*t*(x+ww),py=(1-t)*(1-t)*y+2*(1-t)*t*(cy+4*sc)+t*t*y;const r=(j+ti)%4===0;g+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${(9*sc).toFixed(1)}" fill="url(#${r?"glowr":"glow"})"/><circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${(2.2*sc).toFixed(1)}" fill="${r?"#ff9aa6":"#fff1c9"}"/>`}}});
+ if(lit)g+=`<path d="M${x} ${top-22*sc} l${5*sc} ${14*sc} ${15*sc} 0 -${12*sc} ${9*sc} ${5*sc} ${15*sc} -${13*sc} -${9*sc} -${13*sc} ${9*sc} ${5*sc} -${15*sc} -${12*sc} -${9*sc} ${15*sc} 0z" fill="#ffc65a"/><circle cx="${x}" cy="${top-8*sc}" r="${30*sc}" fill="url(#glow)"/>`;
+ return g+"</g>"}
+[[90,520,.75,0],[260,540,1.15,1],[470,515,.7,0],[640,560,1.5,1],[1290,535,1.05,1],[1420,520,.7,0],[840,530,.6,0]].forEach(a=>s+=arauc(...a));
+s+=`<path d="M0 560 C240 530 520 575 760 555 S1180 540 1440 560 V620 H0Z" fill="#030c08"/>`;
+$("scene").innerHTML=s;
+/* garland */
+let gl=`<path d="M0 4 Q60 30 120 4 T240 4 T360 4 T480 4 T600 4 T720 4 T840 4 T960 4 T1080 4 T1200 4 T1320 4 T1440 4" fill="none" stroke="#1d4d3a" stroke-width="2"/>`;
+const cols=["#ff4d63","#ffc65a","#7ee0a8","#ffe2a3","#ff8a3d"];for(let i=0;i<24;i++){const x=30+i*60,y=17;gl+=`<rect x="${x-2}" y="${y-6}" width="4" height="5" fill="#2b5a47"/><ellipse class="tw" style="animation-delay:${(i%5)*.4}s" cx="${x}" cy="${y+4}" rx="5" ry="8" fill="${cols[i%5]}"/>`}
+$("garland").innerHTML=gl;
+
+/* highlights rail */
+$("rail").innerHTML=D.filter(a=>a.ft).map(a=>`<article class="feat">${photo(a)}<div class="body"><div class="when">${esc(period(a))} · ${esc(a.h)}</div><h3>${esc(a.n)}</h3><p class="meta"><strong>${esc(a.l)}</strong> · ${esc(a.b)}</p>${a.x?`<p class="meta" style="margin-top:6px">${esc(a.x)}</p>`:""}<div class="tags">${fee(a)}<a class="map" href="${mapUrl(a)}" target="_blank" rel="noopener">Como chegar ↗</a></div></div></article>`).join("");
+const step=d=>{const r=$("rail"),c=r.querySelector(".feat");r.scrollBy({left:d*(c?c.offsetWidth+18:400),behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})};
+$("rprev").onclick=()=>step(-1);$("rnext").onclick=()=>step(1);
+$("rail").tabIndex=0;$("rail").addEventListener("keydown",e=>{if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1)});
+
+/* agenda */
+const days=[];for(let d=toDate("11-24");d<=toDate("01-06");d.setDate(d.getDate()+1))days.push(key(d));
+const now=new Date(),tk=key(now),inSeason=days.includes(tk)&&now.getFullYear()<=2027&&now.getFullYear()>=2026;
+let sel=inSeason?tk:"12-03",all=false,cat="Todas",onlyFree=false,q="";
+let lastM=-1;$("doors").innerHTML=days.map(k=>{const d=toDate(k),n=D.filter(a=>on(a,k)).length;let m="";if(d.getMonth()!==lastM){lastM=d.getMonth();m=`<span class="door month" aria-hidden="true">${MESL[lastM]}</span>`}return m+`<button class="door${k===tk?" today":""}" data-k="${k}" aria-pressed="false" aria-label="${d.getDate()} de ${MESL[d.getMonth()]}, ${n} atrações"><small>${WD[d.getDay()]}</small><b>${d.getDate()}</b><i>${n}</i></button>`}).join("");
+const CATS=["Todas","Espetáculo","Decoração","Música","Missa","Outros"];
+$("controls").innerHTML=CATS.map(c=>`<button class="chip" data-c="${c}" aria-pressed="false">${c}</button>`).join("")+`<button class="chip" id="free" aria-pressed="false">Só gratuitas</button><button class="chip" id="todas" aria-pressed="false">Temporada inteira</button><input class="search" id="q" type="search" placeholder="Buscar atração ou bairro" aria-label="Buscar atração ou bairro">`;
+function render(){
+ document.querySelectorAll(".door[data-k]").forEach(b=>b.setAttribute("aria-pressed",String(!all&&b.dataset.k===sel)));
+ document.querySelectorAll("[data-c]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.c===cat)));
+ $("free").setAttribute("aria-pressed",String(onlyFree));$("todas").setAttribute("aria-pressed",String(all));
+ const qq=q.trim().toLowerCase();
+ const r=D.filter(a=>(all||on(a,sel))&&(cat==="Todas"||a.c===cat)&&(!onlyFree||a.f===1||a.f===3)&&(!qq||(a.n+" "+a.l+" "+a.b).toLowerCase().includes(qq))).sort((a,b)=>a.t-b.t||a.n.localeCompare(b.n));
+ const d=toDate(sel);
+ $("status").textContent=all?"Temporada inteira":(sel===tk?"Hoje · ":"")+WDL[d.getDay()]+", "+d.getDate()+" de "+MESL[d.getMonth()];
+ $("sub").textContent=r.length+(r.length===1?" atração":" atrações")+", por horário";
+ $("list").innerHTML=r.length?r.map(a=>`<article class="item">${photo(a)}<div class="body"><div class="time">${esc(a.h)}</div><h4>${esc(a.n)}</h4><p class="meta"><strong>${esc(a.l)}</strong> · ${esc(a.b)}</p><p class="meta">${esc(period(a))}${a.x?" · "+esc(a.x):""}</p><div class="tags"><span class="tag">${esc(a.c)}</span>${fee(a)}<a class="map" href="${mapUrl(a)}" target="_blank" rel="noopener">Como chegar ↗</a></div></div></article>`).join(""):'<div class="empty">Nada com esses filtros neste dia. Tente outra categoria ou veja a temporada inteira.</div>';
+}
+function pick(k){sel=k;all=false;render();const b=document.querySelector(`.door[data-k="${k}"]`);if(b)b.scrollIntoView({block:"nearest",inline:"center"})}
+$("doors").addEventListener("click",e=>{const b=e.target.closest(".door[data-k]");if(b)pick(b.dataset.k)});
+$("doors").addEventListener("keydown",e=>{const i=days.indexOf(sel);if(e.key==="ArrowRight"&&i<days.length-1){pick(days[i+1]);document.querySelector(`.door[data-k="${sel}"]`).focus();e.preventDefault()}if(e.key==="ArrowLeft"&&i>0){pick(days[i-1]);document.querySelector(`.door[data-k="${sel}"]`).focus();e.preventDefault()}});
+$("controls").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(b){cat=b.dataset.c;render()}if(e.target.id==="free"){onlyFree=!onlyFree;render()}if(e.target.id==="todas"){all=!all;render()}});
+$("q").addEventListener("input",e=>{q=e.target.value;render()});
+const sb=document.querySelector(`.door[data-k="${sel}"]`);render();if(sb)$("doors").scrollLeft=sb.offsetLeft-$("doors").offsetWidth/2;
+}
+</script>
+</body>
+</html>
